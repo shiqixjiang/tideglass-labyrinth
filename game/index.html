@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideglass Labyrinth — chart the drowned maze before the tide returns</title>
+<meta name="description" content="A timed maze game: find the brass keys, gather tide pearls, dodge the patrol crabs and chart every corridor before the tide comes back.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="800"
+    aria-label="Tideglass Labyrinth. Move with the arrow keys or WASD, click a corridor to walk there, press Space for an echo pulse that shows the way."></canvas>
+  <p id="status" role="status" aria-live="polite"></p>
+  <nav id="dpad" aria-label="Direction pad">
+    <button type="button" data-dir="up" aria-label="Move up">&#9650;</button>
+    <button type="button" data-dir="left" aria-label="Move left">&#9664;</button>
+    <button type="button" data-dir="down" aria-label="Move down">&#9660;</button>
+    <button type="button" data-dir="right" aria-label="Move right">&#9654;</button>
+  </nav>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

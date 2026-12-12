@@ -1,0 +1,66 @@
+/* Tideglass Labyrinth page shell: the game itself is drawn on the canvas. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 700px at 18% -10%, #14586b 0%, rgba(20, 88, 107, 0) 60%),
+    radial-gradient(900px 640px at 105% 110%, #0d3d57 0%, rgba(13, 61, 87, 0) 55%),
+    #06222f;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  touch-action: none;
+  outline: none;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Touch direction pad: only where the pointer is coarse, so desktop stays clean. */
+#dpad { display: none; }
+
+@media (pointer: coarse) {
+  #dpad {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(3, 52px);
+    gap: 4px;
+    opacity: 0.92;
+  }
+  #dpad button {
+    border: 1px solid rgba(255, 214, 150, 0.55);
+    border-radius: 14px;
+    background: rgba(8, 47, 64, 0.78);
+    color: #ffd696;
+    font-size: 20px;
+  }
+  #dpad button:active { background: rgba(23, 96, 116, 0.9); }
+  #dpad [data-dir="up"]    { grid-area: 1 / 2; }
+  #dpad [data-dir="left"]  { grid-area: 2 / 1; }
+  #dpad [data-dir="down"]  { grid-area: 3 / 2; }
+  #dpad [data-dir="right"] { grid-area: 2 / 3; }
+}
